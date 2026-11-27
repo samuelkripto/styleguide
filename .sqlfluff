@@ -1,0 +1,46 @@
+## This `.sqlfluff` file can be used to configure the SQLFluff linter.
+##
+## Configuration options are described here:
+## https://docs.sqlfluff.com/en/stable/configuration.html
+
+[sqlfluff]
+dialect = postgres
+max_line_length = 100
+exclude_rules = LT01,LT02
+large_file_skip_byte_limit = 50000
+
+[sqlfluff:indentation]
+indented_ctes = True
+indented_then = False
+allow_implicit_indents = True
+
+[sqlfluff:layout:type:binary_operator]
+spacing_within = touch
+line_position = trailing
+[sqlfluff:layout:type:comparison_operator]
+spacing_within = touch
+line_position = trailing
+
+# `name`, `sequence` and `type` are non-reserved keywords in PostgreSQL and legal unquoted
+# identifiers. Each is the natural column name for what it holds, and the schemas already ship
+# them, so the rule is what is out of step here.
+[sqlfluff:rules:references.keywords]
+ignore_words = name,sequence,type
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper
+ignore_words = enum
+[sqlfluff:rules:capitalisation.identifiers]
+capitalisation_policy = lower
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = upper
+ignore_words = gen_random_uuid
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = upper
+[sqlfluff:rules:capitalisation.types]
+extended_capitalisation_policy = lower
+ignore_words = with,time,zone
+
+[sqlfluff:rules:layout.long_lines]
+ignore_comment_lines = True
+ignore_comment_clauses = True
